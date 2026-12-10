@@ -5,8 +5,8 @@
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-PoseLandmarker-blueviolet.svg)](https://developers.google.com/mediapipe)
 [![License](https://img.shields.io/badge/Status-Integrated%20%26%20Ready-success.svg)]()
 
-Repositori ini berisi sistem deteksi jatuh pada lansia secara *real-time* yang menggabungkan:
-1. **Otak Deteksi URFD (`Kode baru`):**
+Repositori ini berisi sistem deteksi jatuh pada lansia secara *real-time* 
+1. **Otak Deteksi URFD :**
    - **MediaPipe Tasks API (`PoseLandmarker`):** Ekstraksi 33 landmark tubuh (kompatibel penuh dengan MediaPipe versi terbaru).
    - **Rekayasa 33 Fitur Geometri + Resampling 30 Hz:** Posisi relatif pinggul, sudut batang tubuh, rasio bounding box, dan kecepatan vertikal pinggul, distandardisasi menggunakan `models/fall_scaler.npz`.
    - **Model Terlatih Dataset Nyata URFD (`models/fall_model.keras`):** Model klasifikasi sekuensial terlatih dari dataset **UR Fall Detection (URFD)**.
