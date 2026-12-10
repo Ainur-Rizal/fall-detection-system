@@ -69,8 +69,7 @@ fall-detection-system/
 │   ├── main_realtime.py           # Program utama terpadu (Kamera, MediaPipe, HUD, Notifier)
 │   ├── notifier.py                # Notifikasi Telegram Bot (Async)
 │   └── sound_alarm.py             # Alarm suara speaker laptop non-blocking (Windows)
-├── .env                           # Konfigurasi aktif (sumber kamera & kredensial Telegram)
-├── .env.example                   # Template konfigurasi environment
+├── .env.example                   # Template; salin menjadi .env untuk konfigurasi lokal
 ├── requirements.txt
 └── README.md
 ```
@@ -82,6 +81,42 @@ fall-detection-system/
 ```bash
 pip install -r requirements.txt
 ```
+
+---
+
+## Membuat Bot Telegram untuk Notifikasi
+
+Gunakan bot Telegram milik Anda sendiri agar notifikasi dikirim ke chat yang Anda tentukan:
+
+1. Di Telegram, buka **[@BotFather](https://t.me/BotFather)**, kirim `/newbot`, lalu ikuti instruksi untuk menentukan nama dan username bot (username harus diakhiri `bot`).
+2. Salin token yang diberikan BotFather. Token ini adalah rahasia—jangan kirim ke orang lain atau unggah ke GitHub.
+3. Buka chat dengan bot yang baru dibuat melalui tautan `https://t.me/USERNAME_BOT`, lalu tekan **Start** atau kirim `/start`. Bot perlu menerima pesan pertama dari Anda sebelum dapat mengirim notifikasi ke chat pribadi.
+4. Dapatkan ID chat Telegram Anda, misalnya dengan meminta ID ke **[@userinfobot](https://t.me/userinfobot)**. Untuk tujuan grup, tambahkan bot ke grup dan gunakan ID grup. Jangan pernah memberikan token BotFather ke bot pencari ID.
+5. Buat file konfigurasi lokal dari template:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Di macOS/Linux, gunakan `cp .env.example .env`. Buka `.env`, lalu isi pengaturan berikut:
+
+   ```env
+   TELEGRAM_ENABLED=True
+   TELEGRAM_BOT_TOKEN=TOKEN_DARI_BOTFATHER
+   TELEGRAM_CHAT_ID=ID_CHAT_ANDA
+   ```
+
+   Beberapa chat ID dapat dipisahkan dengan koma, misalnya `123456789,987654321`.
+   File `.env` sudah dikecualikan oleh `.gitignore`; jangan mengubahnya menjadi file yang dilacak Git.
+6. Uji pengiriman pesan sebelum menjalankan kamera:
+
+   ```bash
+   python src/notifier.py
+   ```
+
+   Jika konfigurasi valid, bot akan mengirim pesan uji ke chat yang ditentukan. Notifikasi darurat aplikasi akan dikirim saat kondisi alarm terkonfirmasi.
+
+Jika token tidak sengaja terungkap, cabut/ganti token melalui BotFather (`/revoke`) dan perbarui nilai `TELEGRAM_BOT_TOKEN` di `.env`.
 
 ---
 
