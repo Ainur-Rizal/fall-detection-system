@@ -1,0 +1,40 @@
+# Environment & Credentials
+.env
+*.env.local
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Datasets (Prevent uploading heavy video datasets)
+dataset/raw_videos/fall/*.mp4
+dataset/raw_videos/fall/*.avi
+dataset/raw_videos/fall/*.mkv
+dataset/raw_videos/normal/*.mp4
+dataset/raw_videos/normal/*.avi
+dataset/raw_videos/normal/*.mkv
+!dataset/raw_videos/README.md
+
+# Logs & Emergency Captures
+logs/captures/*.jpg
+logs/captures/*.png
+logs/*.log
+!logs/captures/.gitkeep
+
+# Weights & Pretrained Models (Optionally track lightweight .keras if needed)
+models/*.pt
+models/*.onnx
+!models/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
